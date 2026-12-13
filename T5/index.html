@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Task5</title>
+</head>
+<body>
+<button onclick="UponClicking()">Click me</button>
+<script>
+function printnumbers() {
+const arrnumbers = []
+for (let i=0;i<=100;i++){
+arrnumbers.push(i);
+}
+return arrnumbers;
+}
+
+function sumevenfunc(arrnumbers) {
+let sum = 0;
+for (let i=0;i<arrnumbers.length;i++){
+if (arrnumbers[i] % 2 === 0){
+sum+=arrnumbers[i];
+}
+}
+return sum;
+}
+
+function UponClicking() {
+const arrnumbers = printnumbers();
+const sum = sumevenfunc(arrnumbers);
+console.log(sum);
+}
+
+</script>
+</body>
+</html>
