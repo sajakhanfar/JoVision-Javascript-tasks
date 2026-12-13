@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Task6</title>
+</head>
+<body>
+<button onclick="UponClicking1()">button1</button>
+<button onclick="UponClicking2()">button2</button>
+<button onclick="UponClicking3()">button3</button>
+<button onclick="UponClicking4()">button4</button>
+<button onclick="UponClicking5()">button5</button>
+<script>
+function arrnumbers() {
+const arrnumbers = []
+for (let i=0;i<=100;i++){
+arrnumbers.push(i);
+}
+return arrnumbers;
+}
+
+//----------------------------------------------
+
+function Button1(arrnumbers) {
+const newarray = []
+for (let i=0;i<arrnumbers.length;i++){
+if (arrnumbers[i] % 3 !== 0){
+newarray.push(arrnumbers[i]);
+}}
+return newarray;
+}
+
+function UponClicking1() {
+      const numbers = arrnumbers();
+      const newarray = Button1(numbers);
+      console.log("Button1 : ",newarray);
+    }
+
+//------------------------------------------------
+
+
+
+function Button2(arrnumbers) {
+const newarray2 = [];
+for (let i = 0; i < arrnumbers.length; i++) {
+newarray2.push(arrnumbers[i]);
+}
+for (let i=100;i<=150;i++){
+newarray2.push(i);
+}
+return newarray2;
+}
+
+function UponClicking2() {
+      const numbers = arrnumbers();
+      const newarray2 = Button2(numbers);	
+      console.log("Button2 : ",newarray2);
+    }
+
+//-------------------------------------------------
+
+function Button3(arrnumbers) {
+const newarray3 = [];
+for (let i=0;i<arrnumbers.length;i++){
+newarray3.push(arrnumbers[i] + 3);
+}
+return newarray3;
+}
+
+function UponClicking3() {
+      const numbers = arrnumbers();
+      const newarray3 = Button3(numbers);
+      console.log("Button3 : ",newarray3);
+    }
+
+//-------------------------------------------------
+function Button4(arrnumbers) {
+const newarray4 = [];
+for (let i=0;i<arrnumbers.length;i++){
+if (i<41 && i>=20) {
+newarray4.push(arrnumbers[i]);
+}}
+return newarray4;
+}
+
+function UponClicking4() {
+      const numbers = arrnumbers();
+      const newarray4 = Button4(numbers);
+      console.log("Button4 : ",newarray4);
+    }
+
+//-------------------------------------------------
+
+function shuffleArray(array) {
+    for (let i = array.length - 1; i > 0; i--) {
+          let j = Math.floor(Math.random() * (i + 1));
+            [array[i], array[j]] = [array[j], array[i]];
+        }
+    }
+
+function compare(num1,num2){
+return num2-num1;
+}
+
+function UponClicking5() {
+const numbers = arrnumbers();
+shuffleArray(numbers);
+const shuffledArr = [];
+for (let i = 0; i < numbers.length; i++) {
+shuffledArr.push(numbers[i]);
+}
+console.log("Button5-Shuffled : ", shuffledArr);
+
+numbers.sort(compare);
+console.log("Button5-Sorted : ", numbers)    
+}
+</script>
+</body>
+</html>
