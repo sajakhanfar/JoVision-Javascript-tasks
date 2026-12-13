@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Task7</title>
+</head>
+
+  <p id="currentTime"></p>
+
+  <script>
+    function getCurrentTime() {
+      const currentDate = new Date();
+      return currentDate.toLocaleTimeString("en-GB");
+    }
+
+    function updateTime() {
+      const timeDisplay = document.getElementById("currentTime");
+      if (timeDisplay) {
+        timeDisplay.textContent = getCurrentTime();
+      }
+    }
+
+    updateTime();
+    setInterval(updateTime, 1000);
+  </script>
+
+</body>
+</html>
