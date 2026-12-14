@@ -1,0 +1,33 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Task10</title>
+</head>
+<body>
+
+  <button id="ipBtn">Get ip</button>
+
+  <script>
+    const ipBtn = document.getElementById("ipBtn");
+
+    async function getIp() {
+      const response = await fetch("https://api.ipify.org/");
+      const ip = await response.text();
+      return ip;
+    }
+
+    async function IpOnBtn() {
+      try {
+        const myIp = await getIp();
+        ipBtn.textContent = myIp;
+      } catch (err) {
+        console.log("Error:", err);
+      }
+    }
+
+    ipBtn.addEventListener("click", IpOnBtn);
+  </script>
+
+</body>
+</html>
