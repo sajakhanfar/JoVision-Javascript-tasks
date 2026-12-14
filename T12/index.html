@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Task12</title>
+</head>
+<body>
+
+  <input type="text" id="name" title="Name" placeholder="Name">
+  <input type="number" id="age" title="Age" placeholder="Age">
+  <button id="submit">Submit</button>
+
+  <script>
+    const nameInput = document.getElementById("name");
+    const ageInput = document.getElementById("age");
+    const submitBtn = document.getElementById("submit");
+
+    function checkInput(name, age) {
+      return name !== "" && age !== "" && age > 0;
+    }
+
+    function makeObject(name, age) {
+      return {
+        name: name,
+        age: age,
+        timestamp: new Date().toLocaleString()
+      };
+    }
+
+    function onSubmit() {
+      const nameVal = nameInput.value.trim();
+      const ageVal = ageInput.value.trim();
+
+      if (!checkInput(nameVal, ageVal)) {
+        alert("Please enter a valid name and age");
+        return;
+      }
+
+      const { name, age, timestamp } = makeObject(nameVal, ageVal);
+      alert("Your name is: " + name + "\nYour age is: " + age + "\nTimestamp: " + timestamp);
+    }
+
+    submitBtn.addEventListener("click", onSubmit);
+  </script>
+
+</body>
+</html>
